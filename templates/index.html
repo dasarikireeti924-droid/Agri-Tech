@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Irrigation Planner — IBM watsonx.ai</title>
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+
+  <!-- ── HEADER ───────────────────────────────────────────── -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="header-brand">
+        <svg class="brand-icon" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="20" cy="20" r="20" fill="#0f62fe"/>
+          <path d="M20 8 C14 14 10 18 10 23 C10 28.5 14.5 33 20 33 C25.5 33 30 28.5 30 23 C30 18 26 14 20 8Z" fill="white"/>
+          <path d="M20 16 C17 19 15.5 21 15.5 23 C15.5 25.8 17.5 28 20 28 C22.5 28 24.5 25.8 24.5 23 C24.5 21 23 19 20 16Z" fill="#0f62fe"/>
+        </svg>
+        <div>
+          <span class="brand-title">AI Irrigation Planner</span>
+          <span class="brand-sub">Powered by IBM watsonx.ai · Granite 3.3</span>
+        </div>
+      </div>
+      <span class="header-badge">Beta</span>
+    </div>
+  </header>
+
+  <!-- ── HERO ─────────────────────────────────────────────── -->
+  <section class="hero">
+    <h1>Smart Irrigation, Sustainable Farming</h1>
+    <p>Enter your farm details and receive a precise, AI-generated 7-day irrigation schedule tailored to your crop, soil, and climate.</p>
+  </section>
+
+  <!-- ── MAIN ─────────────────────────────────────────────── -->
+  <main class="container">
+    <div class="app-grid">
+
+      <!-- ── FORM PANEL ──────────────────────────────────── -->
+      <aside class="form-panel card">
+        <h2 class="panel-title">
+          <svg viewBox="0 0 20 20" fill="currentColor"><path d="M9 2a1 1 0 000 2h2a1 1 0 100-2H9z"/><path fill-rule="evenodd" d="M4 5a2 2 0 012-2 3 3 0 003 3h2a3 3 0 003-3 2 2 0 012 2v11a2 2 0 01-2 2H6a2 2 0 01-2-2V5zm3 4a1 1 0 000 2h.01a1 1 0 100-2H7zm3 0a1 1 0 000 2h3a1 1 0 100-2h-3zm-3 4a1 1 0 100 2h.01a1 1 0 100-2H7zm3 0a1 1 0 100 2h3a1 1 0 100-2h-3z" clip-rule="evenodd"/></svg>
+          Farm Details
+        </h2>
+
+        <form id="irrigationForm" novalidate>
+
+          <div class="form-row two-col">
+            <div class="form-group">
+              <label for="crop_type">Crop Type <span class="req">*</span></label>
+              <select id="crop_type" name="crop_type" required>
+                <option value="">Select crop…</option>
+                <option>Wheat</option>
+                <option>Rice</option>
+                <option>Maize / Corn</option>
+                <option>Soybean</option>
+                <option>Cotton</option>
+                <option>Sugarcane</option>
+                <option>Tomato</option>
+                <option>Potato</option>
+                <option>Onion</option>
+                <option>Sunflower</option>
+                <option>Groundnut</option>
+                <option>Sorghum</option>
+                <option>Barley</option>
+                <option>Chickpea</option>
+                <option>Vegetable Mix</option>
+                <option>Fruit Orchard</option>
+                <option>Other</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="soil_type">Soil Type <span class="req">*</span></label>
+              <select id="soil_type" name="soil_type" required>
+                <option value="">Select soil…</option>
+                <option>Sandy</option>
+                <option>Loamy</option>
+                <option>Clay</option>
+                <option>Silty</option>
+                <option>Peaty</option>
+                <option>Chalky</option>
+                <option>Sandy Loam</option>
+                <option>Clay Loam</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row two-col">
+            <div class="form-group">
+              <label for="farm_area">Farm Area <span class="req">*</span></label>
+              <input type="number" id="farm_area" name="farm_area" placeholder="e.g. 5" min="0.1" step="0.1" required />
+            </div>
+            <div class="form-group">
+              <label for="area_unit">Unit</label>
+              <select id="area_unit" name="area_unit">
+                <option value="hectares">Hectares</option>
+                <option value="acres">Acres</option>
+                <option value="sq metres">Sq Metres</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row two-col">
+            <div class="form-group">
+              <label for="season">Season <span class="req">*</span></label>
+              <select id="season" name="season" required>
+                <option value="">Select season…</option>
+                <option>Spring</option>
+                <option>Summer</option>
+                <option>Autumn / Fall</option>
+                <option>Winter</option>
+                <option>Dry Season</option>
+                <option>Wet / Monsoon Season</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="rainfall">Recent Rainfall (mm)</label>
+              <input type="number" id="rainfall" name="rainfall" placeholder="Last 7 days" min="0" value="0" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="location">Location / Region <span class="req">*</span></label>
+            <input type="text" id="location" name="location" placeholder="e.g. Punjab, India" required />
+          </div>
+
+          <div class="form-row two-col">
+            <div class="form-group">
+              <label for="irrigation_method">Irrigation Method <span class="req">*</span></label>
+              <select id="irrigation_method" name="irrigation_method" required>
+                <option value="">Select method…</option>
+                <option>Drip Irrigation</option>
+                <option>Sprinkler Irrigation</option>
+                <option>Flood / Surface Irrigation</option>
+                <option>Furrow Irrigation</option>
+                <option>Sub-surface Drip</option>
+                <option>Centre Pivot</option>
+                <option>Manual / Bucket</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="water_source">Water Source</label>
+              <select id="water_source" name="water_source">
+                <option value="">Select source…</option>
+                <option>Borewell / Groundwater</option>
+                <option>Canal</option>
+                <option>River</option>
+                <option>Rainwater Harvesting</option>
+                <option>Municipality Supply</option>
+                <option>Pond / Reservoir</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="notes">Additional Notes</label>
+            <textarea id="notes" name="notes" rows="3" placeholder="e.g. Crop is at flowering stage, mild pest infestation observed…"></textarea>
+          </div>
+
+          <button type="submit" class="btn-primary" id="submitBtn">
+            <span class="btn-text">
+              <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M11.3 1.046A1 1 0 0112 2v5h4a1 1 0 01.82 1.573l-7 10A1 1 0 018 18v-5H4a1 1 0 01-.82-1.573l7-10a1 1 0 011.12-.38z" clip-rule="evenodd"/></svg>
+              Generate Irrigation Schedule
+            </span>
+            <span class="btn-loader" hidden>
+              <span class="spinner"></span> Analysing with Granite AI…
+            </span>
+          </button>
+
+        </form>
+      </aside>
+
+      <!-- ── RESULT PANEL ─────────────────────────────────── -->
+      <section class="result-panel" id="resultPanel">
+
+        <!-- placeholder -->
+        <div class="result-placeholder" id="placeholder">
+          <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="32" cy="32" r="31" stroke="#e5e7eb" stroke-width="2"/>
+            <path d="M32 14 C23 22 18 27 18 34 C18 42 24.3 49 32 49 C39.7 49 46 42 46 34 C46 27 41 22 32 14Z" fill="#dbeafe"/>
+            <path d="M32 24 C27.5 29 25 32 25 35 C25 38.9 28.1 42 32 42 C35.9 42 39 38.9 39 35 C39 32 36.5 29 32 24Z" fill="#93c5fd"/>
+          </svg>
+          <p>Fill in your farm details on the left and click <strong>Generate Irrigation Schedule</strong> to receive an AI-powered recommendation.</p>
+        </div>
+
+        <!-- error box -->
+        <div class="alert alert-error" id="errorBox" hidden>
+          <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd"/></svg>
+          <span id="errorMsg"></span>
+        </div>
+
+        <!-- result content -->
+        <div id="resultContent" hidden>
+          <div class="result-header">
+            <h2>
+              <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M6.267 3.455a3.066 3.066 0 001.745-.723 3.066 3.066 0 013.976 0 3.066 3.066 0 001.745.723 3.066 3.066 0 012.812 2.812c.051.643.304 1.254.723 1.745a3.066 3.066 0 010 3.976 3.066 3.066 0 00-.723 1.745 3.066 3.066 0 01-2.812 2.812 3.066 3.066 0 00-1.745.723 3.066 3.066 0 01-3.976 0 3.066 3.066 0 00-1.745-.723 3.066 3.066 0 01-2.812-2.812 3.066 3.066 0 00-.723-1.745 3.066 3.066 0 010-3.976 3.066 3.066 0 00.723-1.745 3.066 3.066 0 012.812-2.812zm7.44 5.252a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+              Irrigation Schedule Generated
+            </h2>
+            <button class="btn-outline" id="copyBtn" title="Copy to clipboard">
+              <svg viewBox="0 0 20 20" fill="currentColor"><path d="M8 3a1 1 0 011-1h2a1 1 0 110 2H9a1 1 0 01-1-1z"/><path d="M6 3a2 2 0 00-2 2v11a2 2 0 002 2h8a2 2 0 002-2V5a2 2 0 00-2-2 3 3 0 01-3 3H9a3 3 0 01-3-3z"/></svg>
+              Copy
+            </button>
+          </div>
+          <div class="result-body" id="scheduleOutput"></div>
+          <div class="result-footer">
+            <span>Generated by IBM watsonx.ai · Granite 3.3-8B-Instruct</span>
+            <button class="btn-ghost" id="resetBtn">← New Schedule</button>
+          </div>
+        </div>
+
+      </section>
+    </div>
+  </main>
+
+  <!-- ── FOOTER ────────────────────────────────────────────── -->
+  <footer class="site-footer">
+    <p>AI Irrigation Planner &nbsp;·&nbsp; IBM watsonx.ai &nbsp;·&nbsp; Granite 3.3-8B-Instruct &nbsp;·&nbsp; For informational use only</p>
+  </footer>
+
+  <script src="/static/js/app.js"></script>
+</body>
+</html>
